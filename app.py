@@ -1567,6 +1567,15 @@ with tab3:
         st.warning("Không có dữ liệu trong khoảng thời gian này.")
     else:
         df_conv = df_filtered.copy()
+        
+        # --- BỘ LỌC BU CHO BÁO CÁO CHUYỂN ĐỔI ---
+        if 'Phòng ban' in df_conv.columns:
+            bus = sorted([str(bu) for bu in df_conv['Phòng ban'].unique() if pd.notna(bu) and str(bu).strip() != ''])
+            selected_bu_tab3 = st.selectbox("Lọc theo Phòng ban (BU):", ["Tất cả"] + bus, key="tab3_bu_filter")
+            
+            if selected_bu_tab3 != "Tất cả":
+                df_conv = df_conv[df_conv['Phòng ban'].astype(str) == selected_bu_tab3]
+                
         if 'Loại hợp đồng' in df_conv.columns:
             df_conv['Loại hợp đồng_clean'] = df_conv['Loại hợp đồng'].astype(str).str.strip().str.title()
             
